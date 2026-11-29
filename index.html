@@ -134,6 +134,16 @@
   .intro-text p { margin: 0 0 16px; }
   .intro-text strong { color: var(--green); }
 
+  .intro-side { display: flex; flex-direction: column; gap: 18px; }
+  .scene-motion {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 12px;
+  }
+  .scene-motion svg { display: block; width: 100%; height: auto; border-radius: 8px; }
+  .scene-caption { margin: 10px 2px 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+
   .profile-card {
     background: var(--white);
     border: 1px solid var(--line);
@@ -334,18 +344,124 @@
         <p>여울데이터랩에서 인턴으로 일하며 실제 고객 데이터를 다뤘고, 별숲 데이터 챌린지에서는 팀원들과 공공데이터를 분석해 지역 문제를 시각화했습니다. 특히 에너지 데이터처럼 시간 흐름이 중요한 자료를 다루는 일에 흥미가 있어, 모아빛에너지의 데이터 분석 직무에 지원하게 되었습니다.</p>
         <p>모호한 질문을 측정 가능한 문제로 바꾸는 과정, 그리고 그 결과를 팀원이 바로 쓸 수 있는 대시보드나 리포트로 정리하는 일을 가장 좋아합니다.</p>
       </div>
-      <aside class="profile-card">
-        <h3>기본 정보</h3>
-        <dl class="fact-list">
-          <div><dt>이름</dt><dd>윤서하 (Yun Seoha)</dd></div>
-          <div><dt>학교</dt><dd>솔담대학교</dd></div>
-          <div><dt>전공</dt><dd>경영정보학과</dd></div>
-          <div><dt>관심 분야</dt><dd>데이터 분석 · 예측 모델링</dd></div>
-          <div><dt>인턴 경험</dt><dd>여울데이터랩</dd></div>
-          <div><dt>수상</dt><dd>별숲 데이터 챌린지 우수상</dd></div>
-          <div><dt>목표</dt><dd>모아빛에너지 데이터 분석 직무</dd></div>
-        </dl>
-      </aside>
+      <div class="intro-side">
+        <div class="scene-motion">
+          <svg viewBox="0 0 480 340" role="img" aria-labelledby="sceneTitle sceneDesc" xmlns="http://www.w3.org/2000/svg">
+            <title id="sceneTitle">데이터 작업실 일러스트</title>
+            <desc id="sceneDesc">듀얼 모니터 앞의 둥근 캐릭터, 나무 책상, 화분, 머그컵이 있는 가상의 작업 공간입니다.</desc>
+            <defs>
+              <linearGradient id="sceneBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#F8F2E5"/>
+                <stop offset="100%" stop-color="#EDE3CE"/>
+              </linearGradient>
+              <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#D7AC7E"/>
+                <stop offset="100%" stop-color="#B58455"/>
+              </linearGradient>
+              <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#FCFDF9"/>
+                <stop offset="100%" stop-color="#E9F1E8"/>
+              </linearGradient>
+              <filter id="sceneShadow" x="-30%" y="-30%" width="160%" height="160%">
+                <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#1E3D2F" flood-opacity="0.16"/>
+              </filter>
+              <filter id="sceneShadowSm" x="-30%" y="-30%" width="160%" height="160%">
+                <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#1E3D2F" flood-opacity="0.14"/>
+              </filter>
+            </defs>
+
+            <rect x="8" y="8" width="464" height="324" rx="22" fill="url(#sceneBg)" stroke="#D8D3C4"/>
+            <path d="M8 256 H472 V310 A22 22 0 0 1 450 332 H30 A22 22 0 0 1 8 310 Z" fill="#F0E7D6"/>
+
+            <g opacity="0.45" stroke="#D6CEB8" stroke-width="1">
+              <path d="M36 52 H150 M36 66 H112 M368 50 H444 M368 64 H420"/>
+            </g>
+            <rect x="198" y="32" width="84" height="46" rx="7" fill="#FFFFFF" stroke="#D8D3C4"/>
+            <rect x="208" y="62" width="10" height="9" rx="2" fill="#A8C4AC"/>
+            <rect x="224" y="54" width="10" height="17" rx="2" fill="#6E9A7E"/>
+            <rect x="240" y="48" width="10" height="23" rx="2" fill="#B79A62"/>
+            <rect x="256" y="58" width="10" height="13" rx="2" fill="#4F8064"/>
+
+            <g filter="url(#sceneShadow)">
+              <rect x="130" y="196" width="12" height="20" fill="#5C7F68"/>
+              <rect x="112" y="214" width="48" height="8" rx="4" fill="#4A6B57"/>
+              <rect x="56" y="92" width="146" height="106" rx="12" fill="#2C5743"/>
+              <rect x="64" y="100" width="130" height="90" rx="7" fill="url(#screen)"/>
+              <path d="M74 182 H184" stroke="#D3DDD1" stroke-width="2"/>
+              <rect x="78" y="150" width="14" height="30" rx="3" fill="#A8C4AC"/>
+              <rect x="102" y="138" width="14" height="42" rx="3" fill="#7EA389"/>
+              <rect x="126" y="158" width="14" height="22" rx="3" fill="#B79A62"/>
+              <rect x="150" y="128" width="14" height="52" rx="3" fill="#4F8064"/>
+            </g>
+
+            <g filter="url(#sceneShadow)">
+              <rect x="344" y="196" width="12" height="20" fill="#5C7F68"/>
+              <rect x="326" y="214" width="48" height="8" rx="4" fill="#4A6B57"/>
+              <rect x="278" y="86" width="150" height="112" rx="12" fill="#2C5743"/>
+              <rect x="286" y="94" width="134" height="96" rx="7" fill="url(#screen)"/>
+              <path d="M294 120 H412 M294 146 H412 M294 172 H412" stroke="#E1E8DE" stroke-width="1"/>
+              <rect x="294" y="103" width="38" height="5" rx="2.5" fill="#CBD9C9"/>
+              <polyline points="294,166 318,142 342,154 366,124 390,136 412,108" fill="none" stroke="#2C5743" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <g fill="#B79A62">
+                <circle cx="318" cy="142" r="3.5"/>
+                <circle cx="366" cy="124" r="3.5"/>
+                <circle cx="412" cy="108" r="3.5"/>
+              </g>
+            </g>
+
+            <g filter="url(#sceneShadowSm)">
+              <rect x="202" y="180" width="76" height="56" rx="26" fill="#6E9A7E"/>
+              <path d="M229 181 L240 194 L251 181" fill="none" stroke="#E3EBE4" stroke-width="4" stroke-linecap="round"/>
+              <rect x="194" y="204" width="16" height="13" rx="6.5" fill="#F6D9BA"/>
+              <rect x="270" y="204" width="16" height="13" rx="6.5" fill="#F6D9BA"/>
+              <circle cx="240" cy="148" r="34" fill="#F6D9BA"/>
+            </g>
+            <path d="M206 146 Q208 110 240 110 Q272 110 274 146 Q258 132 240 132 Q222 132 206 146 Z" fill="#4A3B32"/>
+            <circle cx="229" cy="152" r="3.2" fill="#3A2C24"/>
+            <circle cx="251" cy="152" r="3.2" fill="#3A2C24"/>
+            <ellipse cx="220" cy="161" rx="7" ry="4" fill="#E8A9A0" opacity="0.65"/>
+            <ellipse cx="260" cy="161" rx="7" ry="4" fill="#E8A9A0" opacity="0.65"/>
+            <path d="M233 163 Q240 170 247 163" fill="none" stroke="#3A2C24" stroke-width="2.5" stroke-linecap="round"/>
+
+            <g filter="url(#sceneShadow)">
+              <rect x="64" y="246" width="14" height="66" rx="6" fill="#A9784C"/>
+              <rect x="402" y="246" width="14" height="66" rx="6" fill="#A9784C"/>
+              <rect x="40" y="230" width="400" height="16" rx="8" fill="url(#wood)"/>
+              <path d="M52 238 H428" stroke="#E7C6A1" stroke-width="2" opacity="0.6"/>
+            </g>
+
+            <g filter="url(#sceneShadowSm)">
+              <path d="M425 190 C414 176 406 166 404 152 M425 190 C432 174 440 166 444 154 M425 190 C420 174 420 160 422 146" fill="none" stroke="#5C7F68" stroke-width="3" stroke-linecap="round"/>
+              <ellipse cx="400" cy="150" rx="8" ry="17" transform="rotate(-38 400 150)" fill="#6E9A7E"/>
+              <ellipse cx="446" cy="152" rx="8" ry="17" transform="rotate(36 446 152)" fill="#4F8064"/>
+              <ellipse cx="422" cy="144" rx="8" ry="18" transform="rotate(6 422 144)" fill="#7EA389"/>
+              <rect x="404" y="194" width="42" height="38" rx="6" fill="#C98F6B"/>
+              <rect x="410" y="210" width="30" height="4" rx="2" fill="#B77E5C" opacity="0.5"/>
+              <rect x="398" y="188" width="54" height="12" rx="5" fill="#DCA77E"/>
+            </g>
+
+            <g filter="url(#sceneShadowSm)">
+              <path d="M122 212 A11 11 0 0 1 122 228" fill="none" stroke="#D8D3C4" stroke-width="6"/>
+              <rect x="86" y="202" width="38" height="28" rx="6" fill="#FDFBF6" stroke="#D8D3C4" stroke-width="1.5"/>
+              <ellipse cx="105" cy="204" rx="17" ry="4" fill="#A77B54"/>
+              <path d="M98 194 Q103 188 98 182 M112 194 Q117 188 112 182" fill="none" stroke="#C9BFA8" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+            </g>
+          </svg>
+          <p class="scene-caption">그림의 의미: 듀얼 모니터의 막대그래프와 추이선은 데이터를 읽고 흐름을 예측하는 작업을 나타냅니다. 둥근 캐릭터와 나무 책상은 차분히 몰입하는 분석가의 하루를, 화분과 머그컵은 오래 머무는 작업 공간에 따뜻함을 더합니다.</p>
+        </div>
+        <aside class="profile-card">
+          <h3>기본 정보</h3>
+          <dl class="fact-list">
+            <div><dt>이름</dt><dd>윤서하 (Yun Seoha)</dd></div>
+            <div><dt>학교</dt><dd>솔담대학교</dd></div>
+            <div><dt>전공</dt><dd>경영정보학과</dd></div>
+            <div><dt>관심 분야</dt><dd>데이터 분석 · 예측 모델링</dd></div>
+            <div><dt>인턴 경험</dt><dd>여울데이터랩</dd></div>
+            <div><dt>수상</dt><dd>별숲 데이터 챌린지 우수상</dd></div>
+            <div><dt>목표</dt><dd>모아빛에너지 데이터 분석 직무</dd></div>
+          </dl>
+        </aside>
+      </div>
     </div>
   </section>
 

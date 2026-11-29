@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>윤서하 | 데이터 분석 포트폴리오</title>
+<title>sunnyz | 데이터 분석 포트폴리오</title>
 <style>
   :root {
     --cream: #FBF6EA;
@@ -58,10 +58,11 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 12px;
     min-height: 68px;
   }
 
-  .logo { font-weight: 800; font-size: 20px; color: var(--green); letter-spacing: -.02em; }
+  .logo { font-weight: 800; font-size: 20px; color: var(--green); letter-spacing: -.02em; flex: none; }
   .logo span { color: var(--gold); }
 
   .nav { display: flex; gap: 30px; align-items: center; }
@@ -73,6 +74,19 @@
     border-bottom: 2px solid transparent;
   }
   .nav a:hover, .nav a.active { color: var(--green); border-bottom-color: var(--green); }
+
+  .header-tools { display: flex; align-items: center; gap: 8px; flex: none; }
+
+  .lang-select {
+    background: var(--white);
+    color: var(--green);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 7px 8px;
+    font-size: 13px;
+    font-weight: 700;
+    max-width: 92px;
+  }
 
   .menu-toggle {
     display: none;
@@ -135,14 +149,37 @@
   .intro-text strong { color: var(--green); }
 
   .intro-side { display: flex; flex-direction: column; gap: 18px; }
+  body { overflow-x: hidden; }
   .scene-motion {
     background: var(--white);
     border: 1px solid var(--line);
     border-radius: 8px;
     padding: 12px;
+    max-width: 100%;
+    overflow: hidden;
+  }
+  .scene-toolbar { display: flex; justify-content: flex-end; margin-bottom: 8px; }
+  .motion-toggle {
+    background: var(--green-soft);
+    color: var(--green-2);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .motion-toggle:hover { background: #D3E0D5; }
+  .scene-stage {
+    padding-bottom: 28px;
+    transform-origin: center center;
+    will-change: transform;
   }
   .scene-motion svg { display: block; width: 100%; height: auto; border-radius: 8px; }
-  .scene-caption { margin: 10px 2px 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+  .scene-caption { margin: 0 2px; color: var(--muted); font-size: 13px; line-height: 1.6; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .scene-stage { transform: none !important; }
+  }
 
   .profile-card {
     background: var(--white);
@@ -190,8 +227,8 @@
   .skill-box h3 { margin: 0 0 16px; color: var(--green); font-size: 18px; }
   .skill-item { margin-bottom: 14px; }
   .skill-item:last-child { margin-bottom: 0; }
-  .skill-top { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
-  .skill-top span:last-child { color: var(--muted); }
+  .skill-top { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+  .skill-top span:last-child { color: var(--muted); flex: none; }
   .bar { height: 8px; background: var(--cream-2); border-radius: 999px; overflow: hidden; }
   .bar i { display: block; height: 100%; background: var(--green-2); border-radius: 999px; }
 
@@ -299,36 +336,43 @@
 </head>
 <body>
 
-<div class="notice">본 포트폴리오의 모든 학교·기업·인턴·대회 및 프로젝트 이력은 가상으로 설정된 내용입니다.</div>
+<div class="notice" data-i18n="notice">본 포트폴리오의 모든 학교·기업·인턴·대회 및 프로젝트 이력은 가상으로 설정된 내용입니다.</div>
 
 <header>
   <div class="wrap header-inner">
-    <a class="logo" href="#top">윤서하<span>.</span></a>
-    <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="nav">메뉴 열기</button>
+    <a class="logo" href="#top" data-i18n="logo">sunnyz<span>.</span></a>
     <nav class="nav" id="nav">
-      <a href="#intro">소개</a>
-      <a href="#projects">프로젝트</a>
-      <a href="#skills">역량</a>
-      <a href="#activities">활동 기록</a>
-      <a href="#contact">연락처</a>
+      <a href="#intro" data-i18n="nav.intro">소개</a>
+      <a href="#projects" data-i18n="nav.projects">프로젝트</a>
+      <a href="#skills" data-i18n="nav.skills">역량</a>
+      <a href="#activities" data-i18n="nav.activities">활동 기록</a>
+      <a href="#contact" data-i18n="nav.contact">연락처</a>
     </nav>
+    <div class="header-tools">
+      <select class="lang-select" id="languageSelect" aria-label="언어 선택">
+        <option value="ko">한국어</option>
+        <option value="zh">中文</option>
+        <option value="en">English</option>
+      </select>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="nav">메뉴 열기</button>
+    </div>
   </div>
 </header>
 
 <main id="top">
   <div class="hero">
     <div class="wrap">
-      <span class="hero-label">데이터 기반 의사결정을 좋아하는 경영정보학도</span>
-      <h1>윤서하<em>.</em></h1>
-      <p class="subtitle">솔담대학교 경영정보학과 · 데이터 분석 지망생</p>
-      <p class="desc">숫자 뒤에 있는 사람의 행동을 읽고, 실행 가능한 제안으로 바꾸는 일을 좋아합니다. 전력 수요 예측부터 고객 이탈 분석까지, 데이터로 문제를 정의하고 해결 경험을 쌓아 왔습니다.</p>
+      <span class="hero-label" data-i18n="hero.label">데이터 기반 의사결정을 좋아하는 경영정보학도</span>
+      <h1 data-i18n="hero.name">sunnyz<em>.</em></h1>
+      <p class="subtitle" data-i18n="hero.subtitle">가투리대학교 경영학과 · 데이터 분석 지망생</p>
+      <p class="desc" data-i18n="hero.desc">숫자 뒤에 있는 사람의 행동을 읽고, 실행 가능한 제안으로 바꾸는 일을 좋아합니다. 전력 수요 예측부터 고객 이탈 분석까지, 데이터로 문제를 정의하고 해결 경험을 쌓아 왔습니다.</p>
       <div class="hero-meta">
-        <div><b>학교</b>솔담대학교 경영정보학과</div>
-        <div><b>지원 기업</b>모아빛에너지</div>
+        <div><b data-i18n="hero.schoolLabel">학교</b><span data-i18n="hero.school">가투리대학교 경영학과</span></div>
+        <div><b data-i18n="hero.targetLabel">지원 기업</b><span data-i18n="hero.target">모아빛에너지</span></div>
       </div>
       <div class="btn-row">
-        <a class="btn btn-primary" href="#projects">프로젝트 보기</a>
-        <a class="btn btn-ghost" href="#contact">연락처</a>
+        <a class="btn btn-primary" href="#projects" data-i18n="hero.btnProjects">프로젝트 보기</a>
+        <a class="btn btn-ghost" href="#contact" data-i18n="hero.btnContact">연락처</a>
       </div>
     </div>
   </div>
@@ -337,18 +381,22 @@
     <div class="wrap intro-grid">
       <div class="intro-text">
         <div class="sec-head">
-          <div class="sec-kicker">01 / About</div>
-          <h2>자기소개</h2>
+          <div class="sec-kicker" data-i18n="intro.kicker">01 / About</div>
+          <h2 data-i18n="intro.title">자기소개</h2>
         </div>
-        <p>안녕하세요, 솔담대학교 경영정보학과에 재학 중인 <strong>윤서하</strong>입니다. 경영학과 정보를 다루는 수업을 들으면서 "데이터를 어떻게 경영 판단으로 바꿀 수 있을까?"라는 질문에 관심을 갖게 되었습니다.</p>
-        <p>여울데이터랩에서 인턴으로 일하며 실제 고객 데이터를 다뤘고, 별숲 데이터 챌린지에서는 팀원들과 공공데이터를 분석해 지역 문제를 시각화했습니다. 특히 에너지 데이터처럼 시간 흐름이 중요한 자료를 다루는 일에 흥미가 있어, 모아빛에너지의 데이터 분석 직무에 지원하게 되었습니다.</p>
-        <p>모호한 질문을 측정 가능한 문제로 바꾸는 과정, 그리고 그 결과를 팀원이 바로 쓸 수 있는 대시보드나 리포트로 정리하는 일을 가장 좋아합니다.</p>
+        <p data-i18n="intro.p1">안녕하세요, 가투리대학교 경영학과에 재학 중인 <strong>sunnyz</strong>입니다. 경영학과 정보를 다루는 수업을 들으면서 "데이터를 어떻게 경영 판단으로 바꿀 수 있을까?"라는 질문에 관심을 갖게 되었습니다.</p>
+        <p data-i18n="intro.p2">여울데이터랩에서 인턴으로 일하며 실제 고객 데이터를 다뤘고, 별숲 데이터 챌린지에서는 팀원들과 공공데이터를 분석해 지역 문제를 시각화했습니다. 특히 에너지 데이터처럼 시간 흐름이 중요한 자료를 다루는 일에 흥미가 있어, 모아빛에너지의 데이터 분석 직무에 지원하게 되었습니다.</p>
+        <p data-i18n="intro.p3">모호한 질문을 측정 가능한 문제로 바꾸는 과정, 그리고 그 결과를 팀원이 바로 쓸 수 있는 대시보드나 리포트로 정리하는 일을 가장 좋아합니다.</p>
       </div>
       <div class="intro-side">
         <div class="scene-motion">
+          <div class="scene-toolbar">
+            <button class="motion-toggle" id="motionToggle" type="button" aria-pressed="false">움직임 멈춤</button>
+          </div>
+          <div class="scene-stage" id="sceneStage">
           <svg viewBox="0 0 480 340" role="img" aria-labelledby="sceneTitle sceneDesc" xmlns="http://www.w3.org/2000/svg">
-            <title id="sceneTitle">데이터 작업실 일러스트</title>
-            <desc id="sceneDesc">듀얼 모니터 앞의 둥근 캐릭터, 나무 책상, 화분, 머그컵이 있는 가상의 작업 공간입니다.</desc>
+            <title id="sceneTitle" data-i18n="scene.title">데이터 작업실 일러스트</title>
+            <desc id="sceneDesc" data-i18n="scene.desc">듀얼 모니터 앞의 둥근 캐릭터, 나무 책상, 화분, 머그컵이 있는 가상의 작업 공간입니다.</desc>
             <defs>
               <linearGradient id="sceneBg" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stop-color="#F8F2E5"/>
@@ -447,18 +495,19 @@
               <path d="M98 194 Q103 188 98 182 M112 194 Q117 188 112 182" fill="none" stroke="#C9BFA8" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
             </g>
           </svg>
-          <p class="scene-caption">그림의 의미: 듀얼 모니터의 막대그래프와 추이선은 데이터를 읽고 흐름을 예측하는 작업을 나타냅니다. 둥근 캐릭터와 나무 책상은 차분히 몰입하는 분석가의 하루를, 화분과 머그컵은 오래 머무는 작업 공간에 따뜻함을 더합니다.</p>
+          </div>
+          <p class="scene-caption" data-i18n="scene.caption">그림의 의미: 듀얼 모니터의 막대그래프와 추이선은 데이터를 읽고 흐름을 예측하는 작업을 나타냅니다. 둥근 캐릭터와 나무 책상은 차분히 몰입하는 분석가의 하루를, 화분과 머그컵은 오래 머무는 작업 공간에 따뜻함을 더합니다.</p>
         </div>
         <aside class="profile-card">
-          <h3>기본 정보</h3>
+          <h3 data-i18n="intro.factTitle">기본 정보</h3>
           <dl class="fact-list">
-            <div><dt>이름</dt><dd>윤서하 (Yun Seoha)</dd></div>
-            <div><dt>학교</dt><dd>솔담대학교</dd></div>
-            <div><dt>전공</dt><dd>경영정보학과</dd></div>
-            <div><dt>관심 분야</dt><dd>데이터 분석 · 예측 모델링</dd></div>
-            <div><dt>인턴 경험</dt><dd>여울데이터랩</dd></div>
-            <div><dt>수상</dt><dd>별숲 데이터 챌린지 우수상</dd></div>
-            <div><dt>목표</dt><dd>모아빛에너지 데이터 분석 직무</dd></div>
+            <div><dt data-i18n="intro.factName">이름</dt><dd data-i18n="intro.factNameVal">sunnyz</dd></div>
+            <div><dt data-i18n="intro.factSchool">학교</dt><dd data-i18n="intro.factSchoolVal">가투리대학교</dd></div>
+            <div><dt data-i18n="intro.factMajor">전공</dt><dd data-i18n="intro.factMajorVal">경영학과</dd></div>
+            <div><dt data-i18n="intro.factInterest">관심 분야</dt><dd data-i18n="intro.factInterestVal">데이터 분석 · 예측 모델링</dd></div>
+            <div><dt data-i18n="intro.factIntern">인턴 경험</dt><dd data-i18n="intro.factInternVal">여울데이터랩</dd></div>
+            <div><dt data-i18n="intro.factAward">수상</dt><dd data-i18n="intro.factAwardVal">별숲 데이터 챌린지 우수상</dd></div>
+            <div><dt data-i18n="intro.factGoal">목표</dt><dd data-i18n="intro.factGoalVal">모아빛에너지 데이터 분석 직무</dd></div>
           </dl>
         </aside>
       </div>
@@ -468,31 +517,31 @@
   <section id="projects">
     <div class="wrap">
       <div class="sec-head">
-        <div class="sec-kicker">02 / Projects</div>
-        <h2>프로젝트 3선</h2>
-        <p>각 카드의 '상세 보기'를 누르면 프로젝트 내용을 확인할 수 있습니다.</p>
+        <div class="sec-kicker" data-i18n="projects.kicker">02 / Projects</div>
+        <h2 data-i18n="projects.title">프로젝트 3선</h2>
+        <p data-i18n="projects.desc">각 카드의 '상세 보기'를 누르면 프로젝트 내용을 확인할 수 있습니다.</p>
       </div>
       <div class="cards">
         <article class="card">
           <div class="card-no">PROJECT 01</div>
-          <h3>전력 수요 예측 대시보드</h3>
-          <p>시간대별 전력 사용량 데이터를 분석해 단기 수요를 예측하고, 운영자가 바로 확인할 수 있는 대시보드로 정리한 가상 프로젝트입니다.</p>
-          <div class="tags"><span class="tag">Python</span><span class="tag">시계열 분석</span><span class="tag">Tableau</span></div>
-          <button class="detail-btn" type="button" data-project="p1">상세 보기</button>
+          <h3 data-i18n="projects.p1.title">전력 수요 예측 대시보드</h3>
+          <p data-i18n="projects.p1.card">시간대별 전력 사용량 데이터를 분석해 단기 수요를 예측하고, 운영자가 바로 확인할 수 있는 대시보드로 정리한 가상 프로젝트입니다.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag" data-i18n="projects.tagTime">시계열 분석</span><span class="tag">Tableau</span></div>
+          <button class="detail-btn" type="button" data-project="p1" data-i18n="projects.detail">상세 보기</button>
         </article>
         <article class="card">
           <div class="card-no">PROJECT 02</div>
-          <h3>고객 이탈 방지 모델링</h3>
-          <p>여울데이터랩 인턴 당시 고객 로그를 코호트 단위로 나누고, 이탈 징후를 조기에 발견할 수 있는 예측 모델을 만든 가상 프로젝트입니다.</p>
-          <div class="tags"><span class="tag">SQL</span><span class="tag">scikit-learn</span><span class="tag">코호트 분석</span></div>
-          <button class="detail-btn" type="button" data-project="p2">상세 보기</button>
+          <h3 data-i18n="projects.p2.title">고객 이탈 방지 모델링</h3>
+          <p data-i18n="projects.p2.card">여울데이터랩 인턴 당시 고객 로그를 코호트 단위로 나누고, 이탈 징후를 조기에 발견할 수 있는 예측 모델을 만든 가상 프로젝트입니다.</p>
+          <div class="tags"><span class="tag">SQL</span><span class="tag">scikit-learn</span><span class="tag" data-i18n="projects.tagCohort">코호트 분석</span></div>
+          <button class="detail-btn" type="button" data-project="p2" data-i18n="projects.detail">상세 보기</button>
         </article>
         <article class="card">
           <div class="card-no">PROJECT 03</div>
-          <h3>지역 쓰레기 배출 패턴 분석</h3>
-          <p>별숲 데이터 챌린지 출품작으로, 공공데이터를 활용해 지역별 배출량 차이를 지도로 시각화한 가상 프로젝트입니다.</p>
-          <div class="tags"><span class="tag">공공데이터</span><span class="tag">pandas</span><span class="tag">데이터 시각화</span></div>
-          <button class="detail-btn" type="button" data-project="p3">상세 보기</button>
+          <h3 data-i18n="projects.p3.title">지역 쓰레기 배출 패턴 분석</h3>
+          <p data-i18n="projects.p3.card">별숲 데이터 챌린지 출품작으로, 공공데이터를 활용해 지역별 배출량 차이를 지도로 시각화한 가상 프로젝트입니다.</p>
+          <div class="tags"><span class="tag" data-i18n="projects.tagPublic">공공데이터</span><span class="tag">pandas</span><span class="tag" data-i18n="projects.tagViz">데이터 시각화</span></div>
+          <button class="detail-btn" type="button" data-project="p3" data-i18n="projects.detail">상세 보기</button>
         </article>
       </div>
     </div>
@@ -501,28 +550,28 @@
   <section id="skills">
     <div class="wrap">
       <div class="sec-head">
-        <div class="sec-kicker">03 / Skills</div>
-        <h2>역량</h2>
-        <p>데이터를 불러오고, 분석하고, 전달하는 전체 흐름을 기준으로 정리했습니다.</p>
+        <div class="sec-kicker" data-i18n="skills.kicker">03 / Skills</div>
+        <h2 data-i18n="skills.title">역량</h2>
+        <p data-i18n="skills.desc">데이터를 불러오고, 분석하고, 전달하는 전체 흐름을 기준으로 정리했습니다.</p>
       </div>
       <div class="skill-grid">
         <div class="skill-box">
-          <h3>분석 도구</h3>
-          <div class="skill-item"><div class="skill-top"><span>Python (pandas · NumPy)</span><span>상</span></div><div class="bar"><i style="width:88%"></i></div></div>
-          <div class="skill-item"><div class="skill-top"><span>SQL</span><span>상</span></div><div class="bar"><i style="width:82%"></i></div></div>
-          <div class="skill-item"><div class="skill-top"><span>Excel · 스프레드시트</span><span>중상</span></div><div class="bar"><i style="width:75%"></i></div></div>
+          <h3 data-i18n="skills.g1">분석 도구</h3>
+          <div class="skill-item"><div class="skill-top"><span data-i18n="skills.s1">Python (pandas · NumPy)</span><span data-i18n="skills.l1">상</span></div><div class="bar"><i style="width:88%"></i></div></div>
+          <div class="skill-item"><div class="skill-top"><span data-i18n="skills.s2">SQL</span><span data-i18n="skills.l2">상</span></div><div class="bar"><i style="width:82%"></i></div></div>
+          <div class="skill-item"><div class="skill-top"><span data-i18n="skills.s3">Excel · 스프레드시트</span><span data-i18n="skills.l3">중상</span></div><div class="bar"><i style="width:75%"></i></div></div>
         </div>
         <div class="skill-box">
-          <h3>모델링 · 통계</h3>
-          <div class="skill-item"><div class="skill-top"><span>회귀 · 시계열 예측</span><span>중상</span></div><div class="bar"><i style="width:78%"></i></div></div>
-          <div class="skill-item"><div class="skill-top"><span>scikit-learn</span><span>중상</span></div><div class="bar"><i style="width:76%"></i></div></div>
-          <div class="skill-item"><div class="skill-top"><span>기초 통계 · 가설검정</span><span>상</span></div><div class="bar"><i style="width:84%"></i></div></div>
+          <h3 data-i18n="skills.g2">모델링 · 통계</h3>
+          <div class="skill-item"><div class="skill-top"><span data-i18n="skills.s4">회귀 · 시계열 예측</span><span data-i18n="skills.l4">중상</span></div><div class="bar"><i style="width:78%"></i></div></div>
+          <div class="skill-item"><div class="skill-top"><span data-i18n="skills.s5">scikit-learn</span><span data-i18n="skills.l5">중상</span></div><div class="bar"><i style="width:76%"></i></div></div>
+          <div class="skill-item"><div class="skill-top"><span data-i18n="skills.s6">기초 통계 · 가설검정</span><span data-i18n="skills.l6">상</span></div><div class="bar"><i style="width:84%"></i></div></div>
         </div>
         <div class="skill-box">
-          <h3>전달 · 협업</h3>
-          <div class="skill-item"><div class="skill-top"><span>Tableau · Power BI</span><span>중상</span></div><div class="bar"><i style="width:80%"></i></div></div>
-          <div class="skill-item"><div class="skill-top"><span>리포트 · 문서화</span><span>상</span></div><div class="bar"><i style="width:86%"></i></div></div>
-          <div class="skill-item"><div class="skill-top"><span>Git · 협업</span><span>중</span></div><div class="bar"><i style="width:68%"></i></div></div>
+          <h3 data-i18n="skills.g3">전달 · 협업</h3>
+          <div class="skill-item"><div class="skill-top"><span data-i18n="skills.s7">Tableau · Power BI</span><span data-i18n="skills.l7">중상</span></div><div class="bar"><i style="width:80%"></i></div></div>
+          <div class="skill-item"><div class="skill-top"><span data-i18n="skills.s8">리포트 · 문서화</span><span data-i18n="skills.l8">상</span></div><div class="bar"><i style="width:86%"></i></div></div>
+          <div class="skill-item"><div class="skill-top"><span data-i18n="skills.s9">Git · 협업</span><span data-i18n="skills.l9">중</span></div><div class="bar"><i style="width:68%"></i></div></div>
         </div>
       </div>
     </div>
@@ -531,30 +580,30 @@
   <section id="activities">
     <div class="wrap">
       <div class="sec-head">
-        <div class="sec-kicker">04 / Experience</div>
-        <h2>활동 기록</h2>
-        <p>아래 활동은 모두 가상의 이력입니다.</p>
+        <div class="sec-kicker" data-i18n="activities.kicker">04 / Experience</div>
+        <h2 data-i18n="activities.title">활동 기록</h2>
+        <p data-i18n="activities.desc">아래 활동은 모두 가상의 이력입니다.</p>
       </div>
       <div class="timeline">
         <div class="tl-item">
-          <div class="tl-date">2025.07 — 2025.08</div>
-          <h3>여울데이터랩 · 데이터 분석 인턴</h3>
-          <p>고객 이탈 데이터 정리, 코호트 리포트 작성, 주간 대시보드 업데이트를 담당했습니다. (가상)</p>
+          <div class="tl-date" data-i18n="activities.a1.date">2025.07 — 2025.08</div>
+          <h3 data-i18n="activities.a1.title">여울데이터랩 · 데이터 분석 인턴</h3>
+          <p data-i18n="activities.a1.desc">고객 이탈 데이터 정리, 코호트 리포트 작성, 주간 대시보드 업데이트를 담당했습니다. (가상)</p>
         </div>
         <div class="tl-item">
-          <div class="tl-date">2025.04</div>
-          <h3>별숲 데이터 챌린지 · 우수상</h3>
-          <p>팀원 3인과 공공데이터를 활용한 쓰레기 배출 패턴 분석 결과를 출품해 우수상을 수상했습니다. (가상)</p>
+          <div class="tl-date" data-i18n="activities.a2.date">2025.04</div>
+          <h3 data-i18n="activities.a2.title">별숲 데이터 챌린지 · 우수상</h3>
+          <p data-i18n="activities.a2.desc">팀원 3인과 공공데이터를 활용한 쓰레기 배출 패턴 분석 결과를 출품해 우수상을 수상했습니다. (가상)</p>
         </div>
         <div class="tl-item">
-          <div class="tl-date">2024.09 — 현재</div>
-          <h3>솔담대학교 경영정보학과 재학</h3>
-          <p>데이터베이스, 경영통계, 정보시스템 분석 설계 과목을 수강 중입니다. (가상)</p>
+          <div class="tl-date" data-i18n="activities.a3.date">2024.09 — 현재</div>
+          <h3 data-i18n="activities.a3.title">가투리대학교 경영학과 재학</h3>
+          <p data-i18n="activities.a3.desc">데이터베이스, 경영통계, 정보시스템 분석 설계 과목을 수강 중입니다. (가상)</p>
         </div>
         <div class="tl-item">
-          <div class="tl-date">2024.03 — 2025.02</div>
-          <h3>데이터 분석 스터디 '솔담데이터' 활동</h3>
-          <p>주 1회 Python·SQL 실습 스터디를 진행하고, 학습 내용을 팀 블로그로 정리했습니다. (가상)</p>
+          <div class="tl-date" data-i18n="activities.a4.date">2024.03 — 2025.02</div>
+          <h3 data-i18n="activities.a4.title">데이터 분석 스터디 '가투리데이터' 활동</h3>
+          <p data-i18n="activities.a4.desc">주 1회 Python·SQL 실습 스터디를 진행하고, 학습 내용을 팀 블로그로 정리했습니다. (가상)</p>
         </div>
       </div>
     </div>
@@ -563,13 +612,13 @@
   <section id="contact">
     <div class="wrap">
       <div class="sec-head">
-        <div class="sec-kicker">05 / Contact</div>
-        <h2>연락처</h2>
+        <div class="sec-kicker" data-i18n="contact.kicker">05 / Contact</div>
+        <h2 data-i18n="contact.title">연락처</h2>
       </div>
       <div class="contact-box">
         <div>
-          <h3>윤서하에게 연락하기</h3>
-          <p>프로젝트 이야기나 데이터 분석 직무에 대해 편하게 연락 주세요. 아래 이메일은 포트폴리오용 가상 주소입니다.</p>
+          <h3 data-i18n="contact.h3">sunnyz에게 연락하기</h3>
+          <p data-i18n="contact.desc">프로젝트 이야기나 데이터 분석 직무에 대해 편하게 연락 주세요. 아래 이메일은 포트폴리오용 가상 주소입니다.</p>
         </div>
         <div>
           <a class="mail-link" href="mailto:seoha@example.com">seoha@example.com</a>
@@ -581,8 +630,8 @@
 
 <footer>
   <div class="wrap footer-inner">
-    <div>© 2026 Yun Seoha. 가상 인물의 포트폴리오입니다.</div>
-    <div>솔담대학교 경영정보학과 · 모아빛에너지 지원</div>
+    <div data-i18n="footer.left">© 2026 sunnyz. 가상 인물의 포트폴리오입니다.</div>
+    <div data-i18n="footer.right">가투리대학교 경영학과 · 모아빛에너지 지원</div>
   </div>
 </footer>
 
@@ -591,78 +640,398 @@
     <div class="modal-head">
       <div>
         <div class="card-no" id="modalNo">PROJECT 01</div>
-        <h3 id="modalTitle">프로젝트 제목</h3>
+        <h3 id="modalTitle" data-i18n="modal.title">프로젝트 제목</h3>
       </div>
       <button class="close-btn" id="closeModal" type="button" aria-label="닫기">×</button>
     </div>
     <dl>
-      <dt>개요</dt>
+      <dt data-i18n="modal.overview">개요</dt>
       <dd id="modalSummary"></dd>
-      <dt>주요 작업</dt>
+      <dt data-i18n="modal.tasks">주요 작업</dt>
       <dd><ul id="modalTasks"></ul></dd>
-      <dt>사용 도구</dt>
+      <dt data-i18n="modal.tools">사용 도구</dt>
       <dd id="modalTools"></dd>
-      <dt>배운 점</dt>
+      <dt data-i18n="modal.learn">배운 점</dt>
       <dd id="modalLearn"></dd>
     </dl>
   </div>
 </div>
 
 <script>
-  const projects = {
-    p1: {
-      no: "PROJECT 01",
-      title: "전력 수요 예측 대시보드",
-      summary: "시간대별 전력 사용량 데이터를 전처리하고, 요일·기온·계절 변수를 포함해 단기 수요를 예측한 가상 프로젝트입니다. 예측 결과와 실제 사용량을 한 화면에서 비교할 수 있도록 구성했습니다.",
-      tasks: [
-        "시계열 데이터 결측치·이상치 처리 및 시간 단위 통일",
-        "요일·기온 변수를 활용한 예측 모델 학습 및 검증",
-        "예측 오차와 실제 사용량을 비교하는 대시보드 설계"
-      ],
-      tools: "Python, pandas, scikit-learn, Tableau",
-      learn: "예측 정확도만큼 '운영자가 언제 이 수치를 보는가'를 고려하는 일이 중요하다는 점을 배웠습니다."
+  const I18N = {
+    ko: {
+      meta: { title: 'sunnyz | 데이터 분석 포트폴리오' },
+      notice: '본 포트폴리오의 모든 학교·기업·인턴·대회 및 프로젝트 이력은 가상으로 설정된 내용입니다.',
+      lang: { label: '언어 선택' },
+      menu: { open: '메뉴 열기', close: '메뉴 닫기' },
+      nav: { intro: '소개', projects: '프로젝트', skills: '역량', activities: '활동 기록', contact: '연락처' },
+      logo: 'sunnyz<span>.</span>',
+      hero: {
+        name: 'sunnyz<em>.</em>',
+        label: '데이터 기반 의사결정을 좋아하는 경영정보학도',
+        subtitle: '가투리대학교 경영학과 · 데이터 분석 지망생',
+        desc: '숫자 뒤에 있는 사람의 행동을 읽고, 실행 가능한 제안으로 바꾸는 일을 좋아합니다. 전력 수요 예측부터 고객 이탈 분석까지, 데이터로 문제를 정의하고 해결 경험을 쌓아 왔습니다.',
+        schoolLabel: '학교',
+        school: '가투리대학교 경영학과',
+        targetLabel: '지원 기업',
+        target: '모아빛에너지',
+        btnProjects: '프로젝트 보기',
+        btnContact: '연락처'
+      },
+      intro: {
+        kicker: '01 / About',
+        title: '자기소개',
+        p1: '안녕하세요, 가투리대학교 경영학과에 재학 중인 <strong>sunnyz</strong>입니다. 경영학과 정보를 다루는 수업을 들으면서 "데이터를 어떻게 경영 판단으로 바꿀 수 있을까?"라는 질문에 관심을 갖게 되었습니다.',
+        p2: '여울데이터랩에서 인턴으로 일하며 실제 고객 데이터를 다뤘고, 별숲 데이터 챌린지에서는 팀원들과 공공데이터를 분석해 지역 문제를 시각화했습니다. 특히 에너지 데이터처럼 시간 흐름이 중요한 자료를 다루는 일에 흥미가 있어, 모아빛에너지의 데이터 분석 직무에 지원하게 되었습니다.',
+        p3: '모호한 질문을 측정 가능한 문제로 바꾸는 과정, 그리고 그 결과를 팀원이 바로 쓸 수 있는 대시보드나 리포트로 정리하는 일을 가장 좋아합니다.',
+        factTitle: '기본 정보',
+        factName: '이름',
+        factNameVal: 'sunnyz',
+        factSchool: '학교',
+        factSchoolVal: '가투리대학교',
+        factMajor: '전공',
+        factMajorVal: '경영학과',
+        factInterest: '관심 분야',
+        factInterestVal: '데이터 분석 · 예측 모델링',
+        factIntern: '인턴 경험',
+        factInternVal: '여울데이터랩',
+        factAward: '수상',
+        factAwardVal: '별숲 데이터 챌린지 우수상',
+        factGoal: '목표',
+        factGoalVal: '모아빛에너지 데이터 분석 직무'
+      },
+      scene: {
+        title: '데이터 작업실 일러스트',
+        desc: '듀얼 모니터 앞의 둥근 캐릭터, 나무 책상, 화분, 머그컵이 있는 가상의 작업 공간입니다.',
+        caption: '그림의 의미: 듀얼 모니터의 막대그래프와 추이선은 데이터를 읽고 흐름을 예측하는 작업을 나타냅니다. 둥근 캐릭터와 나무 책상은 차분히 몰입하는 분석가의 하루를, 화분과 머그컵은 오래 머무는 작업 공간에 따뜻함을 더합니다.'
+      },
+      motion: { pause: '움직임 멈춤', resume: '움직임 다시 시작' },
+      projects: {
+        kicker: '02 / Projects',
+        title: '프로젝트 3선',
+        desc: "각 카드의 '상세 보기'를 누르면 프로젝트 내용을 확인할 수 있습니다.",
+        detail: '상세 보기',
+        tagTime: '시계열 분석',
+        tagCohort: '코호트 분석',
+        tagPublic: '공공데이터',
+        tagViz: '데이터 시각화',
+        p1: {
+          title: '전력 수요 예측 대시보드',
+          card: '시간대별 전력 사용량 데이터를 분석해 단기 수요를 예측하고, 운영자가 바로 확인할 수 있는 대시보드로 정리한 가상 프로젝트입니다.',
+          summary: '시간대별 전력 사용량 데이터를 전처리하고, 요일·기온·계절 변수를 포함해 단기 수요를 예측한 가상 프로젝트입니다. 예측 결과와 실제 사용량을 한 화면에서 비교할 수 있도록 구성했습니다.',
+          tasks: ['시계열 데이터 결측치·이상치 처리 및 시간 단위 통일', '요일·기온 변수를 활용한 예측 모델 학습 및 검증', '예측 오차와 실제 사용량을 비교하는 대시보드 설계'],
+          tools: 'Python, pandas, scikit-learn, Tableau',
+          learn: "예측 정확도만큼 '운영자가 언제 이 수치를 보는가'를 고려하는 일이 중요하다는 점을 배웠습니다."
+        },
+        p2: {
+          title: '고객 이탈 방지 모델링',
+          card: '여울데이터랩 인턴 당시 고객 로그를 코호트 단위로 나누고, 이탈 징후를 조기에 발견할 수 있는 예측 모델을 만든 가상 프로젝트입니다.',
+          summary: '여울데이터랩 인턴 기간에 고객 활동 로그를 가입 시점 기준 코호트로 묶고, 이탈 가능성이 높은 구간을 찾아 선제적으로 안내할 수 있는 모델을 제안한 가상 프로젝트입니다.',
+          tasks: ['가입월·채널별 코호트 테이블 작성 및 잔존율 비교', '이탈 여부 레이블 정의 후 분류 모델 학습', '리포트 작성 및 주간 대시보드 지표로 공유'],
+          tools: 'SQL, Python, scikit-learn, Excel',
+          learn: '지표의 정의를 먼저 합의하지 않으면 분석 결과가 달라질 수 있다는 점을 배웠습니다.'
+        },
+        p3: {
+          title: '지역 쓰레기 배출 패턴 분석',
+          card: '별숲 데이터 챌린지 출품작으로, 공공데이터를 활용해 지역별 배출량 차이를 지도로 시각화한 가상 프로젝트입니다.',
+          summary: '별숲 데이터 챌린지에 출품한 가상 프로젝트입니다. 공개된 지역별 배출량 자료를 정리해 인구 대비 배출량 차이를 지도 위에 표현하고, 차이가 큰 지역의 원인을 논의했습니다.',
+          tasks: ['공공데이터 수집 및 지역명 표준화', '인구수 기준 정규화 지표 계산', '지역별 비교 지도와 요약 리포트 제작'],
+          tools: 'pandas, 공공데이터 API, Tableau',
+          learn: '같은 수치도 기준을 어떻게 잡느냐에 따라 전혀 다른 이야기가 된다는 점을 배웠습니다.'
+        }
+      },
+      skills: {
+        kicker: '03 / Skills',
+        title: '역량',
+        desc: '데이터를 불러오고, 분석하고, 전달하는 전체 흐름을 기준으로 정리했습니다.',
+        g1: '분석 도구',
+        g2: '모델링 · 통계',
+        g3: '전달 · 협업',
+        s1: 'Python (pandas · NumPy)', s2: 'SQL', s3: 'Excel · 스프레드시트',
+        s4: '회귀 · 시계열 예측', s5: 'scikit-learn', s6: '기초 통계 · 가설검정',
+        s7: 'Tableau · Power BI', s8: '리포트 · 문서화', s9: 'Git · 협업',
+        l1: '상', l2: '상', l3: '중상', l4: '중상', l5: '중상', l6: '상', l7: '중상', l8: '상', l9: '중'
+      },
+      activities: {
+        kicker: '04 / Experience',
+        title: '활동 기록',
+        desc: '아래 활동은 모두 가상의 이력입니다.',
+        a1: { date: '2025.07 — 2025.08', title: '여울데이터랩 · 데이터 분석 인턴', desc: '고객 이탈 데이터 정리, 코호트 리포트 작성, 주간 대시보드 업데이트를 담당했습니다. (가상)' },
+        a2: { date: '2025.04', title: '별숲 데이터 챌린지 · 우수상', desc: '팀원 3인과 공공데이터를 활용한 쓰레기 배출 패턴 분석 결과를 출품해 우수상을 수상했습니다. (가상)' },
+        a3: { date: '2024.09 — 현재', title: '가투리대학교 경영학과 재학', desc: '데이터베이스, 경영통계, 정보시스템 분석 설계 과목을 수강 중입니다. (가상)' },
+        a4: { date: '2024.03 — 2025.02', title: "데이터 분석 스터디 '가투리데이터' 활동", desc: '주 1회 Python·SQL 실습 스터디를 진행하고, 학습 내용을 팀 블로그로 정리했습니다. (가상)' }
+      },
+      contact: {
+        kicker: '05 / Contact',
+        title: '연락처',
+        h3: 'sunnyz에게 연락하기',
+        desc: '프로젝트 이야기나 데이터 분석 직무에 대해 편하게 연락 주세요. 아래 이메일은 포트폴리오용 가상 주소입니다.'
+      },
+      footer: { left: '© 2026 sunnyz. 가상 인물의 포트폴리오입니다.', right: '가투리대학교 경영학과 · 모아빛에너지 지원' },
+      modal: { title: '프로젝트 제목', close: '닫기', overview: '개요', tasks: '주요 작업', tools: '사용 도구', learn: '배운 점' }
     },
-    p2: {
-      no: "PROJECT 02",
-      title: "고객 이탈 방지 모델링",
-      summary: "여울데이터랩 인턴 기간에 고객 활동 로그를 가입 시점 기준 코호트로 묶고, 이탈 가능성이 높은 구간을 찾아 선제적으로 안내할 수 있는 모델을 제안한 가상 프로젝트입니다.",
-      tasks: [
-        "가입월·채널별 코호트 테이블 작성 및 잔존율 비교",
-        "이탈 여부 레이블 정의 후 분류 모델 학습",
-        "리포트 작성 및 주간 대시보드 지표로 공유"
-      ],
-      tools: "SQL, Python, scikit-learn, Excel",
-      learn: "지표의 정의를 먼저 합의하지 않으면 분석 결과가 달라질 수 있다는 점을 배웠습니다."
+    zh: {
+      meta: { title: 'sunnyz | 数据分析作品集' },
+      notice: '本作品集中的学校、企业、实习、竞赛及项目经历均为虚构设定。',
+      lang: { label: '选择语言' },
+      menu: { open: '打开菜单', close: '关闭菜单' },
+      nav: { intro: '介绍', projects: '项目', skills: '技能', activities: '活动记录', contact: '联系方式' },
+      logo: 'sunnyz<span>.</span>',
+      hero: {
+        name: 'sunnyz<em>.</em>',
+        label: '热爱数据驱动决策的经营系学生',
+        subtitle: '加图里大学经营系 · 数据分析方向求职者',
+        desc: '我喜欢读懂数字背后的人的行为，并把它转化为可执行的建议。从电力需求预测到客户流失分析，我一直在用数据定义问题并积累解决经验。',
+        schoolLabel: '学校',
+        school: '加图里大学经营系',
+        targetLabel: '目标企业',
+        target: '莫阿比特能源',
+        btnProjects: '查看项目',
+        btnContact: '联系方式'
+      },
+      intro: {
+        kicker: '01 / About',
+        title: '自我介绍',
+        p1: '大家好，我是就读于加图里大学经营系的<strong>sunnyz</strong>。在学习经营相关课程时，我开始思考“如何把数据转化为经营决策”。',
+        p2: '我曾在幽尔数据实验室实习，处理真实客户数据；也在别苏普数据挑战赛中与队友用公开数据分析地区问题。尤其对像能源数据这样重视时间变化的数据感兴趣，因此申请莫阿比特能源的数据分析岗位。',
+        p3: '我最喜欢把模糊的问题变成可衡量的任务，再把结果整理成团队能直接使用的仪表盘或报告。',
+        factTitle: '基本信息',
+        factName: '姓名',
+        factNameVal: 'sunnyz',
+        factSchool: '学校',
+        factSchoolVal: '加图里大学',
+        factMajor: '专业',
+        factMajorVal: '经营系',
+        factInterest: '兴趣领域',
+        factInterestVal: '数据分析 · 预测建模',
+        factIntern: '实习经历',
+        factInternVal: '幽尔数据实验室',
+        factAward: '获奖',
+        factAwardVal: '别苏普数据挑战赛优秀奖',
+        factGoal: '目标',
+        factGoalVal: '莫阿比特能源数据分析岗位'
+      },
+      scene: {
+        title: '数据工作室插画',
+        desc: '双显示器前的圆润角色、木桌、植物和马克杯组成的虚拟工作空间。',
+        caption: '插画含义：双显示器上的柱状图与趋势线代表读取数据和预测趋势；圆润角色与木桌表现分析家专注的一天；植物与马克杯为长时间工作的空间增添温暖。'
+      },
+      motion: { pause: '暂停动画', resume: '继续动画' },
+      projects: {
+        kicker: '02 / Projects',
+        title: '精选项目 3 个',
+        desc: '点击各卡片的“查看详情”即可查看项目内容。',
+        detail: '查看详情',
+        tagTime: '时间序列分析',
+        tagCohort: '同期群分析',
+        tagPublic: '公开数据',
+        tagViz: '数据可视化',
+        p1: {
+          title: '电力需求预测仪表盘',
+          card: '分析分时段用电量数据以预测短期需求，并整理成运营人员可直接查看的仪表盘的虚构项目。',
+          summary: '该项目对分时段用电量数据进行预处理，并加入星期、气温、季节变量来预测短期需求，将预测结果与实际用量放在同一画面中对比。',
+          tasks: ['时序数据缺失值与异常值处理、统一时间单位', '利用星期与气温变量训练并验证预测模型', '设计对比预测误差与实际用量的仪表盘'],
+          tools: 'Python, pandas, scikit-learn, Tableau',
+          learn: '我体会到除了预测准确度，运营者“何时查看这个数字”同样重要。'
+        },
+        p2: {
+          title: '客户流失预防建模',
+          card: '在幽尔数据实验室实习期间按入会时间划分客户日志，寻找流失迹象并搭建预测模型的虚构项目。',
+          summary: '实习期间将客户活动日志按加入时间划分为同期群，找出高流失区间，并提出可提前提醒的模型方案的虚构项目。',
+          tasks: ['按加入月份和渠道制作同期群表并比较留存率', '定义流失标签后训练分类模型', '撰写报告并分享为周度仪表盘指标'],
+          tools: 'SQL, Python, scikit-learn, Excel',
+          learn: '我认识到如果不先统一指标定义，分析结果就可能出现差异。'
+        },
+        p3: {
+          title: '地区垃圾排放模式分析',
+          card: '作为别苏普数据挑战赛参赛作品，利用公开数据将各地区排放量差异可视化在地图上的虚构项目。',
+          summary: '别苏普数据挑战赛的虚构参赛项目：整理公开的地区排放数据，在地图上呈现人口标准化后的差异，并讨论差异较大地区的原因。',
+          tasks: ['收集公开数据并统一地区名称', '按人口数计算标准化指标', '制作地区对比地图与摘要报告'],
+          tools: 'pandas, 公开数据 API, Tableau',
+          learn: '同样的数字会因基准不同而呈现完全不同的结论。'
+        }
+      },
+      skills: {
+        kicker: '03 / Skills',
+        title: '技能',
+        desc: '按导入、分析、传达数据的完整流程整理。',
+        g1: '分析工具',
+        g2: '建模 · 统计',
+        g3: '表达 · 协作',
+        s1: 'Python（pandas · NumPy）', s2: 'SQL', s3: 'Excel · 电子表格',
+        s4: '回归 · 时间序列预测', s5: 'scikit-learn', s6: '基础统计 · 假设检验',
+        s7: 'Tableau · Power BI', s8: '报告 · 文档化', s9: 'Git · 协作',
+        l1: '熟练', l2: '熟练', l3: '中上', l4: '中上', l5: '中上', l6: '熟练', l7: '中上', l8: '熟练', l9: '中级'
+      },
+      activities: {
+        kicker: '04 / Experience',
+        title: '活动记录',
+        desc: '以下活动均为虚构经历。',
+        a1: { date: '2025.07 — 2025.08', title: '幽尔数据实验室 · 数据分析实习生', desc: '负责整理客户流失数据、撰写同期群报告、更新周度仪表盘。（虚构）' },
+        a2: { date: '2025.04', title: '别苏普数据挑战赛 · 优秀奖', desc: '与 3 名队友利用公开数据完成垃圾排放模式分析并参赛，获得优秀奖。（虚构）' },
+        a3: { date: '2024.09 — 至今', title: '加图里大学经营系在读', desc: '正在学习数据库、经营统计、信息系统分析设计等课程。（虚构）' },
+        a4: { date: '2024.03 — 2025.02', title: '数据分析学习小组“加图里数据”', desc: '每周进行一次 Python·SQL 实操练习，并把学习内容整理到团队博客。（虚构）' }
+      },
+      contact: {
+        kicker: '05 / Contact',
+        title: '联系方式',
+        h3: '联系 sunnyz',
+        desc: '欢迎随时交流项目或数据分析岗位相关内容。以下邮箱为作品集用虚拟地址。'
+      },
+      footer: { left: '© 2026 sunnyz. 虚构人物的作品集。', right: '加图里大学经营系 · 应聘莫阿比特能源' },
+      modal: { title: '项目标题', close: '关闭', overview: '概述', tasks: '主要工作', tools: '使用工具', learn: '收获' }
     },
-    p3: {
-      no: "PROJECT 03",
-      title: "지역 쓰레기 배출 패턴 분석",
-      summary: "별숲 데이터 챌린지에 출품한 가상 프로젝트입니다. 공개된 지역별 배출량 자료를 정리해 인구 대비 배출량 차이를 지도 위에 표현하고, 차이가 큰 지역의 원인을 논의했습니다.",
-      tasks: [
-        "공공데이터 수집 및 지역명 표준화",
-        "인구수 기준 정규화 지표 계산",
-        "지역별 비교 지도와 요약 리포트 제작"
-      ],
-      tools: "pandas, 공공데이터 API, Tableau",
-      learn: "같은 수치도 기준을 어떻게 잡느냐에 따라 전혀 다른 이야기가 된다는 점을 배웠습니다."
+    en: {
+      meta: { title: 'sunnyz | Data Analysis Portfolio' },
+      notice: 'All schools, companies, internships, competitions, and projects in this portfolio are fictional.',
+      lang: { label: 'Select language' },
+      menu: { open: 'Open menu', close: 'Close menu' },
+      nav: { intro: 'About', projects: 'Projects', skills: 'Skills', activities: 'Experience', contact: 'Contact' },
+      logo: 'sunnyz<span>.</span>',
+      hero: {
+        name: 'sunnyz<em>.</em>',
+        label: 'A business administration student who loves data-driven decisions',
+        subtitle: 'Gatuli University, Business Administration · Aspiring Data Analyst',
+        desc: 'I enjoy reading the human behavior behind numbers and turning it into actionable suggestions. From power demand forecasting to customer churn analysis, I have used data to define problems and build solutions.',
+        schoolLabel: 'University',
+        school: 'Gatuli University, Business Administration',
+        targetLabel: 'Target company',
+        target: 'Moabit Energy',
+        btnProjects: 'View Projects',
+        btnContact: 'Contact'
+      },
+      intro: {
+        kicker: '01 / About',
+        title: 'About Me',
+        p1: 'Hello, I am <strong>sunnyz</strong>, a student at Gatuli University majoring in Business Administration. Courses in management led me to ask, "How can data be turned into better business decisions?"',
+        p2: 'As an intern at Yeoul Data Lab, I worked with real customer data, and at the Byeolsup Data Challenge I analyzed public data with my team to visualize local issues. I am especially interested in time-dependent data like energy usage, which is why I am applying for the data analyst role at Moabit Energy.',
+        p3: 'I enjoy turning vague questions into measurable problems, then shaping the results into dashboards or reports that teammates can use right away.',
+        factTitle: 'Basic Info',
+        factName: 'Name',
+        factNameVal: 'sunnyz',
+        factSchool: 'University',
+        factSchoolVal: 'Gatuli University',
+        factMajor: 'Major',
+        factMajorVal: 'Business Administration',
+        factInterest: 'Interests',
+        factInterestVal: 'Data analysis · Predictive modeling',
+        factIntern: 'Internship',
+        factInternVal: 'Yeoul Data Lab',
+        factAward: 'Award',
+        factAwardVal: 'Byeolsup Data Challenge, Excellence Award',
+        factGoal: 'Goal',
+        factGoalVal: 'Data analyst at Moabit Energy'
+      },
+      scene: {
+        title: 'Data studio illustration',
+        desc: 'A fictional workspace with a round character, dual monitors, a wooden desk, a plant, and a mug.',
+        caption: 'Meaning: The bar chart and trend line on the dual monitors represent reading data and forecasting patterns. The round character at the wooden desk shows a focused analyst\'s day, while the plant and mug add warmth to a long-held workspace.'
+      },
+      motion: { pause: 'Pause motion', resume: 'Resume motion' },
+      projects: {
+        kicker: '02 / Projects',
+        title: 'Three Selected Projects',
+        desc: 'Click "View details" on each card to read more.',
+        detail: 'View details',
+        tagTime: 'Time-series analysis',
+        tagCohort: 'Cohort analysis',
+        tagPublic: 'Public data',
+        tagViz: 'Data visualization',
+        p1: {
+          title: 'Power Demand Forecasting Dashboard',
+          card: 'A fictional project that analyzes hourly electricity usage to forecast short-term demand and presents it in a dashboard for operators.',
+          summary: 'A fictional project that preprocesses hourly electricity usage data and forecasts short-term demand using day-of-week, temperature, and seasonal variables. Forecast error and actual usage are compared on one screen.',
+          tasks: ['Clean missing values and outliers in time-series data, and unify time units', 'Train and validate a forecasting model with day and temperature features', 'Design a dashboard comparing forecast error with actual usage'],
+          tools: 'Python, pandas, scikit-learn, Tableau',
+          learn: 'I learned that knowing when the operator reads the number matters as much as forecast accuracy.'
+        },
+        p2: {
+          title: 'Customer Churn Prevention Modeling',
+          card: 'A fictional project from my Yeoul Data Lab internship that grouped customer logs into cohorts and built a model to detect early churn signals.',
+          summary: 'A fictional project from my Yeoul Data Lab internship that grouped customer activity logs into cohorts by signup date and proposed a model to identify high-risk churn periods for early outreach.',
+          tasks: ['Build cohort tables by signup month and channel, then compare retention', 'Define churn labels and train a classification model', 'Write a report and share metrics in the weekly dashboard'],
+          tools: 'SQL, Python, scikit-learn, Excel',
+          learn: 'I learned that results can diverge if metric definitions are not agreed on first.'
+        },
+        p3: {
+          title: 'Regional Waste Discharge Pattern Analysis',
+          card: 'A fictional entry for the Byeolsup Data Challenge that used public data to map regional differences in waste discharge.',
+          summary: 'A fictional entry for the Byeolsup Data Challenge. I organized public regional discharge data, mapped population-normalized differences, and discussed likely causes in regions with large gaps.',
+          tasks: ['Collect public data and standardize region names', 'Calculate population-normalized indicators', 'Build a comparison map and summary report'],
+          tools: 'pandas, public data API, Tableau',
+          learn: 'I learned that the same numbers can tell very different stories depending on the chosen baseline.'
+        }
+      },
+      skills: {
+        kicker: '03 / Skills',
+        title: 'Skills',
+        desc: 'Organized around the full flow of loading, analyzing, and communicating data.',
+        g1: 'Analysis Tools',
+        g2: 'Modeling & Statistics',
+        g3: 'Communication & Collaboration',
+        s1: 'Python (pandas · NumPy)', s2: 'SQL', s3: 'Excel · Spreadsheets',
+        s4: 'Regression · Time-series forecasting', s5: 'scikit-learn', s6: 'Basic statistics · Hypothesis testing',
+        s7: 'Tableau · Power BI', s8: 'Reporting · Documentation', s9: 'Git · Collaboration',
+        l1: 'Advanced', l2: 'Advanced', l3: 'Upper-intermediate', l4: 'Upper-intermediate', l5: 'Upper-intermediate', l6: 'Advanced', l7: 'Upper-intermediate', l8: 'Advanced', l9: 'Intermediate'
+      },
+      activities: {
+        kicker: '04 / Experience',
+        title: 'Experience',
+        desc: 'All activities below are fictional.',
+        a1: { date: '2025.07 — 2025.08', title: 'Yeoul Data Lab · Data Analysis Intern', desc: 'Organized churn data, wrote cohort reports, and updated the weekly dashboard. (Fictional)' },
+        a2: { date: '2025.04', title: 'Byeolsup Data Challenge · Excellence Award', desc: 'With three teammates, submitted a public-data analysis of waste patterns and won an Excellence Award. (Fictional)' },
+        a3: { date: '2024.09 — Present', title: 'Studying at Gatuli University, Business Administration', desc: 'Taking courses in databases, business statistics, and information systems analysis and design. (Fictional)' },
+        a4: { date: '2024.03 — 2025.02', title: 'Data study group "Gatuli Data"', desc: 'Held weekly Python and SQL practice sessions and summarized notes on the team blog. (Fictional)' }
+      },
+      contact: {
+        kicker: '05 / Contact',
+        title: 'Contact',
+        h3: 'Contact sunnyz',
+        desc: 'Feel free to reach out about projects or data analyst roles. The email below is a fictional address for this portfolio.'
+      },
+      footer: { left: '© 2026 sunnyz. A fictional person\'s portfolio.', right: 'Gatuli University, Business Administration · Applying to Moabit Energy' },
+      modal: { title: 'Project title', close: 'Close', overview: 'Overview', tasks: 'Key Tasks', tools: 'Tools Used', learn: 'What I Learned' }
     }
   };
 
+  let currentLang = 'ko';
+  let motionLabelUpdater = null;
+  let activeProject = null;
+
+  function t(key) {
+    let value = I18N[currentLang] || I18N.ko;
+    key.split('.').forEach(function (part) { value = value && value[part]; });
+    if (value === undefined) {
+      value = I18N.ko;
+      key.split('.').forEach(function (part) { value = value && value[part]; });
+    }
+    return typeof value === 'string' ? value : '';
+  }
+
+  function getStoredLang() {
+    try { return localStorage.getItem('seoha-lang'); } catch (e) { return null; }
+  }
+
   const toggle = document.getElementById('menuToggle');
   const nav = document.getElementById('nav');
+  const languageSelect = document.getElementById('languageSelect');
 
   toggle.addEventListener('click', function () {
     const isOpen = nav.classList.toggle('open');
     toggle.setAttribute('aria-expanded', String(isOpen));
-    toggle.textContent = isOpen ? '메뉴 닫기' : '메뉴 열기';
+    toggle.textContent = isOpen ? t('menu.close') : t('menu.open');
   });
 
   nav.addEventListener('click', function (event) {
     if (event.target.tagName === 'A') {
       nav.classList.remove('open');
       toggle.setAttribute('aria-expanded', 'false');
-      toggle.textContent = '메뉴 열기';
+      toggle.textContent = t('menu.open');
     }
+  });
+
+  languageSelect.addEventListener('change', function (event) {
+    applyLanguage(event.target.value);
   });
 
   const backdrop = document.getElementById('modalBackdrop');
@@ -674,10 +1043,16 @@
   const toolsEl = document.getElementById('modalTools');
   const learnEl = document.getElementById('modalLearn');
 
-  function openModal(key) {
-    const p = projects[key];
+  function getProject(key) {
+    const dict = I18N[currentLang] || I18N.ko;
+    return (dict.projects && dict.projects[key]) || I18N.ko.projects[key];
+  }
+
+  function openModal(key, focusButton) {
+    const p = getProject(key);
     if (!p) return;
-    noEl.textContent = p.no;
+    activeProject = key;
+    noEl.textContent = 'PROJECT ' + key.slice(1).padStart(2, '0');
     titleEl.textContent = p.title;
     summaryEl.textContent = p.summary;
     tasksEl.innerHTML = '';
@@ -689,11 +1064,12 @@
     toolsEl.textContent = p.tools;
     learnEl.textContent = p.learn;
     backdrop.classList.add('open');
-    closeBtn.focus();
+    if (focusButton !== false) closeBtn.focus();
   }
 
   function closeModal() {
     backdrop.classList.remove('open');
+    activeProject = null;
   }
 
   document.querySelectorAll('.detail-btn').forEach(function (btn) {
@@ -721,6 +1097,169 @@
       link.classList.toggle('active', link.getAttribute('href') === '#' + current);
     });
   });
+
+  function applyLanguage(lang) {
+    if (!I18N[lang]) lang = 'ko';
+    currentLang = lang;
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
+    document.title = t('meta.title');
+
+    document.querySelectorAll('[data-i18n]').forEach(function (element) {
+      const value = t(element.getAttribute('data-i18n'));
+      if (value) element.innerHTML = value;
+    });
+
+    languageSelect.value = lang;
+    languageSelect.setAttribute('aria-label', t('lang.label'));
+    toggle.textContent = nav.classList.contains('open') ? t('menu.close') : t('menu.open');
+    toggle.setAttribute('aria-label', toggle.textContent);
+    closeBtn.setAttribute('aria-label', t('modal.close'));
+
+    if (motionLabelUpdater) motionLabelUpdater();
+    if (activeProject) openModal(activeProject, false);
+
+    try { localStorage.setItem('seoha-lang', lang); } catch (e) {}
+  }
+
+  (function () {
+    const stage = document.getElementById('sceneStage');
+    const motionToggle = document.getElementById('motionToggle');
+    const reduceQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const touchQuery = window.matchMedia('(hover: none), (pointer: coarse)');
+
+    let paused = reduceQuery.matches;
+    let elapsed = 0;
+    let lastTime = 0;
+    let rafId = null;
+    let targetX = 0, targetY = 0;
+    let currentX = 0, currentY = 0;
+    let targetTiltX = 0, targetTiltY = 0;
+    let currentTiltX = 0, currentTiltY = 0;
+    let targetLift = 0, currentLift = 0;
+    const baseScroll = window.scrollY;
+
+    function isTouchMode() {
+      return touchQuery.matches || navigator.maxTouchPoints > 0;
+    }
+
+    function resetPointer() {
+      targetX = 0;
+      targetY = 0;
+      targetTiltX = 0;
+      targetTiltY = 0;
+    }
+
+    function updateButton() {
+      motionToggle.textContent = paused ? t('motion.resume') : t('motion.pause');
+      motionToggle.setAttribute('aria-pressed', String(paused));
+    }
+
+    motionLabelUpdater = updateButton;
+
+    function updateScrollTarget() {
+      const delta = Math.max(0, window.scrollY - baseScroll);
+      targetLift = -Math.min(20, delta / 12);
+    }
+
+    function render(timestamp) {
+      if (!lastTime) lastTime = timestamp;
+      const dt = Math.min(timestamp - lastTime, 50);
+      lastTime = timestamp;
+      elapsed += dt;
+
+      const ease = 1 - Math.exp(-dt / 160);
+      currentX += (targetX - currentX) * ease;
+      currentY += (targetY - currentY) * ease;
+      currentTiltX += (targetTiltX - currentTiltX) * ease;
+      currentTiltY += (targetTiltY - currentTiltY) * ease;
+      currentLift += (targetLift - currentLift) * ease;
+
+      const floatY = Math.sin((elapsed / 7000) * Math.PI * 2) * 5;
+      const totalY = Math.max(-29, Math.min(9, floatY + currentY + currentLift));
+
+      stage.style.transform =
+        'translate3d(' + currentX.toFixed(2) + 'px,' + totalY.toFixed(2) + 'px,0) ' +
+        'rotateX(' + currentTiltX.toFixed(2) + 'deg) rotateY(' + currentTiltY.toFixed(2) + 'deg)';
+
+      rafId = requestAnimationFrame(render);
+    }
+
+    function start() {
+      if (rafId !== null || paused || document.hidden) return;
+      lastTime = 0;
+      rafId = requestAnimationFrame(render);
+    }
+
+    function stop() {
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    }
+
+    function setPaused(value) {
+      paused = value;
+      updateButton();
+      if (paused) {
+        stop();
+        stage.style.transform = 'none';
+      } else {
+        start();
+      }
+    }
+
+    motionToggle.addEventListener('click', function () {
+      setPaused(!paused);
+    });
+
+    window.addEventListener('pointermove', function (event) {
+      if (paused || isTouchMode() || event.pointerType !== 'mouse') return;
+      const nx = (event.clientX / window.innerWidth - 0.5) * 2;
+      const ny = (event.clientY / window.innerHeight - 0.5) * 2;
+      targetX = Math.max(-6, Math.min(6, nx * 6));
+      targetY = Math.max(-4, Math.min(4, ny * 4));
+      targetTiltY = Math.max(-4, Math.min(4, nx * 4));
+      targetTiltX = Math.max(-4, Math.min(4, -ny * 4));
+    }, { passive: true });
+
+    window.addEventListener('pointerdown', function (event) {
+      if (event.pointerType !== 'mouse') resetPointer();
+    }, { passive: true });
+
+    window.addEventListener('scroll', updateScrollTarget, { passive: true });
+
+    function handleReduceChange(event) {
+      setPaused(event.matches);
+    }
+
+    function handleTouchChange() {
+      if (isTouchMode()) resetPointer();
+    }
+
+    if (reduceQuery.addEventListener) {
+      reduceQuery.addEventListener('change', handleReduceChange);
+    } else {
+      reduceQuery.addListener(handleReduceChange);
+    }
+
+    if (touchQuery.addEventListener) {
+      touchQuery.addEventListener('change', handleTouchChange);
+    } else {
+      touchQuery.addListener(handleTouchChange);
+    }
+
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) stop();
+      else start();
+    });
+
+    updateButton();
+    updateScrollTarget();
+    if (isTouchMode()) resetPointer();
+    if (!paused) start();
+  })();
+
+  applyLanguage(getStoredLang() || 'ko');
 </script>
 </body>
 </html>
